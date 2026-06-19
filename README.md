@@ -5,369 +5,264 @@
 </p>
 
 <p align="center">
-  <b>Climate Intelligence for Water Allocation</b>
+  <b>LLM-powered decision intelligence for climate-resilient water allocation.</b><br>
+  Forecast supply. Prioritize needs. Optimize allocation. Explain every decision.
 </p>
 
-<p align="center">
-  Predict. Prioritize. Allocate.
-</p>
-
----
+RainAI combines forecasting models, a transparent Water Priority Index, constrained optimization, and an LLM decision agent. The LLM does not invent allocation numbers: it coordinates trusted tools and turns their results into clear, explainable recommendations for city operators and communities.
 
 ## The Problem
 
-Climate change is not only creating water scarcity.
+Climate change creates both extreme rainfall and water scarcity. Cities may discharge large volumes of rainwater during storms, then face shortages only weeks later.
 
-It is creating a water allocation problem.
-
-Cities increasingly experience:
-
-* Extreme rainfall
-* Droughts
-* Heatwaves
-* Rising water demand
-
-While millions of liters of rainwater are discharged during storms, vulnerable communities face water shortages only weeks later.
-
-The challenge is no longer collecting water.
-
-The challenge is deciding:
+The central question is:
 
 > **Who should receive water, when, and how much?**
 
----
+RainAI helps answer that question before a shortage becomes a crisis.
 
-## Our Vision
+## Hackathon MVP
 
-We believe future cities will not suffer from a lack of water, but from inefficient allocation of available resources.
-
-RainAI is building the intelligence layer for climate-resilient communities.
-
-Our goal is to help cities make water allocation decisions that are:
-
-* Predictive
-* Equitable
-* Transparent
-* Climate-aware
-
----
-
-## Our Solution
-
-RainAI is an AI-powered decision platform for decentralized water networks.
-
-Instead of simply storing rainwater, RainAI helps communities:
-
-* Predict future water availability
-* Forecast water demand
-* Assess climate risks
-* Prioritize critical infrastructure
-* Allocate water fairly during shortages
-
-RainAI acts as the decision-making layer between water infrastructure and the people who depend on it.
-
----
-
-## Why AI?
-
-Traditional water systems are reactive.
-
-They respond only after shortages occur.
-
-RainAI is predictive.
-
-The platform continuously evaluates:
-
-* Weather forecasts
-* Water storage levels
-* Water quality
-* Community vulnerability
-* Infrastructure importance
-
-to generate optimal allocation strategies before shortages happen.
-
----
-
-## The Real AI Challenge
-
-Water allocation under climate stress is not a simple engineering problem.
-
-It is a complex decision-making problem involving:
-
-* Uncertainty
-* Competing demands
-* Social fairness
-* Future climate risks
-
-RainAI uses AI to continuously balance:
-
-### Efficiency
-
-Minimize water waste.
-
-### Equity
-
-Ensure fair access to water.
-
-### Resilience
-
-Protect communities during climate events.
-
-### Critical Infrastructure Protection
-
-Prioritize hospitals, schools, and emergency services.
-
----
-
-## How RainAI Works
+The Hackathon version demonstrates one complete decision loop:
 
 ```text
-Rainfall
-   ↓
-
-Storage Tanks
-   ↓
-
-Community Water Hub
-   ↓
-
-RainAI Engine
-   ↓
-
-Optimized Allocation
-   ↓
-
-Homes • Schools • Hospitals
+Simulated city data
+        ↓
+Select a climate scenario
+        ↓
+Forecast water supply and demand
+        ↓
+Calculate the Water Priority Index
+        ↓
+Optimize water allocation
+        ↓
+Generate an LLM explanation
+        ↓
+Display recommendations in the dashboard
+        ↓
+Request and verify community contributions
+        ↓
+Issue RainPoints and update available supply
 ```
 
----
+Users can select a scenario such as normal conditions, heavy rainfall, or severe drought and see how RainAI changes its allocation plan.
 
-## System Architecture
+## End-to-End Decision Pipeline
 
-### Layer 1 — Infrastructure
+### 1. Collect city data
 
-Each building collects rainwater through:
+The MVP uses simulated but realistic inputs:
 
-* Rooftop harvesting
-* Storage tanks
-* Filtration systems
-* Water quality sensors
+- Weather forecast: rainfall, temperature, drought risk
+- Water network: tank levels, capacity, water quality
+- Demand: expected consumption by each destination
+- Community context: population and social vulnerability
+- Infrastructure: hospitals, schools, homes, parks, and public facilities
 
-Every building becomes a decentralized water node.
+### 2. Create a climate scenario
 
----
+The user chooses a scenario or asks a natural-language question, for example:
 
-### Layer 2 — Community Water Hub
+> What happens if rainfall falls by 40% over the next seven days?
 
-Buildings connect to a local community reservoir.
+The LLM converts the request into structured scenario parameters. It does not calculate the final allocation itself.
 
-Example:
+### 3. Forecast supply and demand
 
-* Residential buildings
-* Schools
-* Hospitals
-* Public facilities
+Two specialized forecasting tools estimate:
 
-The Community Water Hub acts as:
+- **Supply forecast:** water expected from rainfall and current storage
+- **Demand forecast:** water required by each destination over the selected period
 
-* Storage center
-* Redistribution center
-* Emergency reserve
+For the MVP, these tools can use deterministic rules or lightweight statistical models and later be replaced with trained time-series models.
 
----
+### 4. Calculate the Water Priority Index
 
-### Layer 3 — Data Layer
-
-RainAI continuously gathers:
-
-#### Weather Data
-
-* Rain forecasts
-* Temperature forecasts
-* Drought indicators
-
-#### Water Data
-
-* Tank levels
-* Water quality
-* Consumption patterns
-
-#### Community Data
-
-* Population density
-* Vulnerability indicators
-* Infrastructure importance
-
----
-
-### Layer 4 — AI Engine
-
-The AI performs:
-
-#### Supply Forecasting
-
-Predict future water availability.
-
-#### Demand Forecasting
-
-Predict future water consumption.
-
-#### Scenario Simulation
-
-Evaluate multiple climate scenarios:
-
-* Heavy Rain
-* Normal Conditions
-* Severe Drought
-
-#### Allocation Optimization
-
-Generate the most effective water distribution strategy.
-
-#### Explainable Decisions
-
-Provide transparent reasoning for every recommendation.
-
----
-
-## Water Priority Index (WPI)
-
-To support decision making, RainAI calculates a Water Priority Index.
-
-The score combines:
-
-### Water Scarcity
-
-Current reserves vs expected demand.
-
-### Infrastructure Importance
-
-Hospitals, schools, emergency services.
-
-### Social Vulnerability
-
-Low-income communities, elderly populations.
-
-### Climate Risk
-
-Heatwaves, droughts, and environmental stress.
-
----
-
-### Priority Formula
+Each destination receives a transparent priority score:
 
 ```text
 WPI =
-0.40 × Scarcity
+0.40 × Water Scarcity
 + 0.25 × Infrastructure Importance
 + 0.20 × Social Vulnerability
 + 0.15 × Climate Risk
 ```
 
-The score helps allocate water transparently and fairly during shortages.
+All components are normalized from `0` to `1`. The score is calculated by code so the same inputs always produce the same priority.
 
----
+### 5. Optimize allocation
 
-## Example Scenario
+The allocation engine finds a feasible distribution plan under constraints:
 
-### Available Water
+```text
+Maximize:
+  demand coverage weighted by WPI
 
-20,000 L
+Subject to:
+  total allocation ≤ available water
+  allocation per destination ≤ forecast demand
+  critical facilities receive their safety minimum where possible
+  emergency reserve remains above its configured threshold
+```
 
-### Forecast Demand
+This step should use a numerical optimizer rather than an LLM.
 
-| Consumer         | Demand   |
-| ---------------- | -------- |
-| Hospital         | 8,000 L  |
-| School           | 5,000 L  |
-| Residential Area | 12,000 L |
+### 6. Explain the decision with an LLM
 
-### AI Recommendation
+The LLM decision agent calls the forecasting, WPI, scenario, and optimization tools. It then explains:
 
-| Consumer         | Allocation |
-| ---------------- | ---------- |
-| Hospital         | 100%       |
-| School           | 100%       |
-| Residential Area | 58%        |
+- What allocation is recommended
+- Why some destinations have higher priority
+- Which constraints are active
+- What risks remain
+- How the result changes under another scenario
 
-### Why?
+### 7. Present the result
 
-* Heatwave expected within 48 hours
-* Hospital reserves below 10%
-* High vulnerability population
-* Limited water availability
+The dashboard shows:
 
----
+- Available water and forecast demand
+- Allocation by destination
+- Demand coverage percentages
+- Water Priority Index scores
+- Emergency reserve level
+- Risk alerts and a plain-language explanation
 
-## What Makes RainAI Different?
+## System Architecture
 
-Most existing rainwater solutions focus on:
+```text
+Dashboard / Chat Interface
+            ↓
+     LLM Decision Agent
+            ↓
+┌──────────────────────────────┐
+│ RainAI Tool Layer            │
+│                              │
+│ • Scenario Simulation        │
+│ • Supply Forecasting         │
+│ • Demand Forecasting         │
+│ • WPI Calculation            │
+│ • Allocation Optimization    │
+│ • Contribution Verification  │
+│ • RainPoints Calculation     │
+└──────────────────────────────┘
+            ↓
+ Weather · Water · Community Data
+```
 
-* Water collection
-* Water storage
-* Flood mitigation
+The separation between the LLM and numerical tools keeps the system explainable and prevents unsupported allocation decisions.
 
-RainAI focuses on:
+## Example Demo
 
-> **AI-driven allocation of limited water resources under climate stress.**
+### Input
 
-We optimize not only for efficiency, but also for:
+- Scenario: severe drought and heatwave within 48 hours
+- Available water: `20,000 L`
+- Required emergency reserve: `2,000 L`
 
-* Fairness
-* Community resilience
-* Social impact
+| Destination | Forecast demand | Context |
+| --- | ---: | --- |
+| Hospital | 8,000 L | Critical infrastructure, low reserves |
+| School | 5,000 L | Public service |
+| Residential area | 12,000 L | High-vulnerability population |
 
----
+### RainAI output
 
-## Business Model
+| Destination | Allocation | Demand coverage |
+| --- | ---: | ---: |
+| Hospital | 8,000 L | 100% |
+| School | 4,000 L | 80% |
+| Residential area | 6,000 L | 50% |
+| Emergency reserve | 2,000 L | — |
 
-### Municipalities
+Example explanation:
 
-Climate adaptation planning and water resilience management.
+> RainAI fully supplies the hospital because it has the highest infrastructure importance and critically low reserves. The remaining water is divided between the school and residential area according to their priority scores while preserving the emergency reserve.
 
-### Water Utilities
+## Community Incentives & Business Model
 
-Demand forecasting and allocation optimization.
+Most water systems treat citizens only as consumers. RainAI turns them into active participants in climate resilience.
 
-### Real Estate Developers
+Residents and building operators can contribute verified surplus rainwater to the community reserve. In return, they earn **RainPoints**, which can be exchanged for water-bill discounts or community benefits.
 
-Smart water management for sponge-city developments.
+```text
+Surplus rainwater contribution
+            ↓
+Verification by tank sensors
+            ↓
+Transfer to the community reserve
+            ↓
+RainPoints issued
+            ↓
+Water-bill discounts or local rewards
+```
 
-### Industrial Parks
+RainAI keeps its two scoring systems separate:
 
-Non-potable water allocation and resource planning.
+| Score | Purpose | Visibility |
+| --- | --- | --- |
+| **WPI — Water Priority Index** | Helps the allocation engine identify urgent needs | Internal decision signal |
+| **RainPoints** | Rewards verified contributions to the community reserve | Visible to participants |
 
----
+RainPoints use dynamic incentives based on current scarcity:
 
-## Long-Term Vision
+```text
+RainPoints = verified contribution × scarcity multiplier
+```
 
-Today:
+Contributions earn fewer points when reservoirs are full and more during a forecast shortage. The multiplier is published so participants can understand how rewards are calculated. RainPoints never replace minimum human-need or critical-infrastructure protections in the allocation model.
 
-Water Allocation
+### RainPoints business model
 
-↓
+RainPoints creates a three-sided local incentive network:
 
-Tomorrow:
+| Participant | Role | Value received |
+| --- | --- | --- |
+| Municipalities and water utilities | Buy the RainAI platform and sponsor reward campaigns | Lower emergency-water costs, reduced stormwater pressure, and better resilience data |
+| Residents and building operators | Contribute verified surplus rainwater | Water-bill discounts and community rewards |
+| Local reward partners | Accept or sponsor RainPoints | Community visibility, customer engagement, and sustainability impact |
 
-Water + Energy Allocation
+```text
+Municipality / utility subscription
+               ↓
+      RainAI platform revenue
 
-↓
+Utility resilience budget + partner-sponsored rewards
+               ↓
+        RainPoints reward pool
+               ↓
+Verified contributors redeem benefits
+```
 
-Future:
+RainAI generates revenue through:
 
-AI Operating System for Climate-Resilient Cities
+- **Annual platform subscription:** forecasting, allocation, dashboards, and reporting
+- **Per-site fee:** contribution verification and tank integration for each connected building
+- **Program management fee:** operation of sponsored RainPoints campaigns
+- **Optional analytics:** resilience and impact reports for cities and property portfolios
 
----
+The reward pool is funded separately by utilities, municipalities, property operators, or local partners. Its budget can come from avoided emergency-water purchases, reduced water waste, and climate-resilience programs. RainPoints are closed-loop reward credits—not a cryptocurrency—and cannot be traded for cash.
 
-## Mission
+> **AI allocation decides where water is needed. Community incentives help make more water available.**
 
-> We are not building better water tanks.
->
-> We are building the intelligence that decides how water should flow in the cities of tomorrow.
+## MVP Success Criteria
+
+The demo is successful when a user can:
+
+1. Select or describe a climate scenario.
+2. Run the complete decision pipeline.
+3. Inspect forecasts, WPI scores, constraints, and allocations.
+4. Receive a clear explanation grounded in calculated results.
+5. Contribute surplus water and receive dynamically calculated RainPoints.
+6. Compare the recommendation with another scenario.
+
+## Scope
+
+RainAI is a decision-support prototype, not an autonomous controller of physical water infrastructure. Production deployment would require validated sensor data, calibrated forecasting models, local water policy, security controls, and human approval.
 
 ---
 
 <p align="center">
   <b>RainAI</b><br>
-  Climate Intelligence for Water Allocation
+  Predict. Prioritize. Allocate.
 </p>
