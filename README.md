@@ -1,7 +1,7 @@
 # RainAI
 
 <p align="center">
-  <img src="assets/rainai-system-overview.png" alt="RainAI system overview" width="100%">
+  <img src="assets/CoverPic2.png" alt="RainAI system overview" width="100%">
 </p>
 
 <p align="center">
