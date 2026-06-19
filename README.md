@@ -130,24 +130,56 @@ The dashboard shows:
 
 ## System Architecture
 
-```text
-Dashboard / Chat Interface
-            ↓
-     LLM Decision Agent
-            ↓
-┌──────────────────────────────┐
-│ RainAI Tool Layer            │
-│                              │
-│ • Scenario Simulation        │
-│ • Supply Forecasting         │
-│ • Demand Forecasting         │
-│ • WPI Calculation            │
-│ • Allocation Optimization    │
-│ • Contribution Verification  │
-│ • RainPoints Calculation     │
-└──────────────────────────────┘
-            ↓
- Weather · Water · Community Data
+```mermaid
+flowchart TB
+    User[City operator or resident] --> UI[Dashboard and chat interface]
+    UI --> Agent[LLM decision agent]
+
+    subgraph Data[Data layer]
+        Weather[Weather and climate data]
+        Water[Storage, quality, and sensor data]
+        Community[Demand, vulnerability, and infrastructure data]
+        Policy[Safety minimums and policy constraints]
+    end
+
+    subgraph Models[RainAI decision models]
+        Scenario[Scenario simulator]
+        Supply[Supply forecast]
+        Demand[Demand forecast]
+        WPI[Water Priority Index]
+        Optimizer[Constrained allocation optimizer]
+    end
+
+    Agent -->|structured scenario| Scenario
+    Weather --> Scenario
+    Water --> Supply
+    Scenario --> Supply
+    Community --> Demand
+    Scenario --> Demand
+    Water --> WPI
+    Community --> WPI
+    Scenario --> WPI
+    Supply --> Optimizer
+    Demand --> Optimizer
+    WPI --> Optimizer
+    Policy --> Optimizer
+
+    Optimizer --> Plan[Allocation plan, risks, and active constraints]
+    Plan --> Agent
+    Agent -->|grounded explanation| UI
+    Plan --> UI
+
+    subgraph Incentives[Community contribution loop]
+        Offer[Contribution request]
+        Verify[Sensor verification]
+        Points[Dynamic RainPoints calculation]
+        Reward[Water-bill discount or community reward]
+        Offer --> Verify --> Points --> Reward
+    end
+
+    UI --> Offer
+    Verify -->|verified water volume| Water
+    Reward --> UI
 ```
 
 The separation between the LLM and numerical tools keeps the system explainable and prevents unsupported allocation decisions.
