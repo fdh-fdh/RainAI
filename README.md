@@ -1,6 +1,10 @@
 # RainAI
 
 <p align="center">
+  <img src="assets/rainai-system-overview.png" alt="RainAI system overview" width="100%">
+</p>
+
+<p align="center">
   <b>Climate Intelligence for Water Allocation</b>
 </p>
 
@@ -37,7 +41,7 @@ The challenge is deciding:
 
 We believe future cities will not suffer from a lack of water, but from inefficient allocation of available resources.
 
-Flow is building the intelligence layer for climate-resilient communities.
+RainAI is building the intelligence layer for climate-resilient communities.
 
 Our goal is to help cities make water allocation decisions that are:
 
@@ -50,9 +54,9 @@ Our goal is to help cities make water allocation decisions that are:
 
 ## Our Solution
 
-Flow is an AI-powered decision platform for decentralized water networks.
+RainAI is an AI-powered decision platform for decentralized water networks.
 
-Instead of simply storing rainwater, Flow helps communities:
+Instead of simply storing rainwater, RainAI helps communities:
 
 * Predict future water availability
 * Forecast water demand
@@ -60,7 +64,7 @@ Instead of simply storing rainwater, Flow helps communities:
 * Prioritize critical infrastructure
 * Allocate water fairly during shortages
 
-Flow acts as the decision-making layer between water infrastructure and the people who depend on it.
+RainAI acts as the decision-making layer between water infrastructure and the people who depend on it.
 
 ---
 
@@ -70,7 +74,7 @@ Traditional water systems are reactive.
 
 They respond only after shortages occur.
 
-Flow is predictive.
+RainAI is predictive.
 
 The platform continuously evaluates:
 
@@ -95,7 +99,7 @@ It is a complex decision-making problem involving:
 * Social fairness
 * Future climate risks
 
-Flow uses AI to continuously balance:
+RainAI uses AI to continuously balance:
 
 ### Efficiency
 
@@ -115,7 +119,7 @@ Prioritize hospitals, schools, and emergency services.
 
 ---
 
-## How Flow Works
+## How RainAI Works
 
 ```text
 Rainfall
@@ -127,7 +131,7 @@ Storage Tanks
 Community Water Hub
    ↓
 
-Flow AI Engine
+RainAI Engine
    ↓
 
 Optimized Allocation
@@ -174,7 +178,7 @@ The Community Water Hub acts as:
 
 ### Layer 3 — Data Layer
 
-Flow continuously gathers:
+RainAI continuously gathers:
 
 #### Weather Data
 
@@ -228,7 +232,7 @@ Provide transparent reasoning for every recommendation.
 
 ## Water Priority Index (WPI)
 
-To support decision making, Flow calculates a Water Priority Index.
+To support decision making, RainAI calculates a Water Priority Index.
 
 The score combines:
 
@@ -295,7 +299,7 @@ The score helps allocate water transparently and fairly during shortages.
 
 ---
 
-## What Makes Flow Different?
+## What Makes RainAI Different?
 
 Most existing rainwater solutions focus on:
 
@@ -303,7 +307,7 @@ Most existing rainwater solutions focus on:
 * Water storage
 * Flood mitigation
 
-Flow focuses on:
+RainAI focuses on:
 
 > **AI-driven allocation of limited water resources under climate stress.**
 
@@ -364,6 +368,6 @@ AI Operating System for Climate-Resilient Cities
 ---
 
 <p align="center">
-  <b>Flow</b><br>
+  <b>RainAI</b><br>
   Climate Intelligence for Water Allocation
 </p>
