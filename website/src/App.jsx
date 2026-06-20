@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Background,
   Controls,
@@ -9,6 +9,12 @@ import {
   ReactFlow,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
+import {
+  createContribution,
+  queryAgent,
+  runSimulation,
+  verifyContribution,
+} from "./api/client.js";
 
 const SCENARIOS = {
   normal: {
@@ -96,15 +102,26 @@ const NODE_TYPES = { rainNode: ArchitectureNode };
 export function App() {
   const [scenarioKey, setScenarioKey] = useState("drought");
   const [contribution, setContribution] = useState(1000);
-  const [verified, setVerified] = useState(false);
+  const [contributionStatus, setContributionStatus] = useState("idle");
+  const [contributionResult, setContributionResult] = useState(null);
+  const [contributionError, setContributionError] = useState("");
+  const [simulation, setSimulation] = useState(null);
+  const [simulationStatus, setSimulationStatus] = useState("loading");
+  const [simulationError, setSimulationError] = useState("");
+  const [agentQuestion, setAgentQuestion] = useState("Why does the hospital receive more water?");
+  const [agentStatus, setAgentStatus] = useState("idle");
+  const [agentAnswer, setAgentAnswer] = useState("");
   const [activeSection, setActiveSection] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const scenario = SCENARIOS[scenarioKey];
-
-  const points = useMemo(
-    () => Math.round((contribution / 10) * scenario.multiplier),
-    [contribution, scenario.multiplier],
-  );
+  const resultDestinations = simulation?.destinations ?? [
+    { name: "Hospital", coverage: scenario.allocations[0] / 100, wpi: 0.92 },
+    { name: "School", coverage: scenario.allocations[1] / 100, wpi: 0.68 },
+    { name: "Homes", coverage: scenario.allocations[2] / 100, wpi: 0.75 },
+  ];
+  const maximumWpi = Math.max(...resultDestinations.map((item) => item.wpi ?? 0));
+  const points = contributionResult?.points_issued ?? 0;
+  const verified = contributionStatus === "rewarded";
 
   useEffect(() => {
     const sections = [...document.querySelectorAll("[data-chapter]")];
@@ -123,8 +140,64 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    setVerified(false);
+    setContributionStatus("idle");
+    setContributionResult(null);
+    setContributionError("");
   }, [contribution, scenarioKey]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setSimulationStatus("loading");
+    setSimulationError("");
+    runSimulation(scenarioKey)
+      .then((result) => {
+        if (cancelled) return;
+        setSimulation(result);
+        setSimulationStatus(result.status);
+      })
+      .catch((error) => {
+        if (cancelled) return;
+        setSimulationError(error.message);
+        setSimulationStatus("error");
+      });
+    return () => { cancelled = true; };
+  }, [scenarioKey]);
+
+  async function handleContribution() {
+    setContributionError("");
+    setContributionStatus("creating");
+    try {
+      const pending = await createContribution({ liters: contribution, scenario: scenarioKey });
+      setContributionStatus("verifying");
+      const rewarded = await verifyContribution(pending.contribution_id, contribution);
+      setContributionResult(rewarded);
+      setContributionStatus("rewarded");
+      const refreshed = await runSimulation(scenarioKey);
+      setSimulation(refreshed);
+      setSimulationStatus(refreshed.status);
+    } catch (error) {
+      setContributionError(error.message);
+      setContributionStatus("error");
+    }
+  }
+
+  async function handleAgentSubmit(event) {
+    event.preventDefault();
+    setAgentStatus("loading");
+    setAgentAnswer("");
+    try {
+      const response = await queryAgent(agentQuestion);
+      setAgentAnswer(response.answer);
+      if (!Array.isArray(response.result) && response.result?.simulation_id) {
+        setSimulation(response.result);
+        setSimulationStatus(response.result.status);
+      }
+      setAgentStatus("complete");
+    } catch (error) {
+      setAgentAnswer(error.message);
+      setAgentStatus("error");
+    }
+  }
 
   const goTo = (index) => {
     document.querySelector(`[data-chapter="${index}"]`)?.scrollIntoView({ behavior: "smooth" });
@@ -197,24 +270,34 @@ export function App() {
           </div>
 
           <div className="decision-panel" aria-live="polite">
+            <div className={`engine-status ${simulationStatus}`}>
+              {simulationStatus === "loading" && "Calculating live scenario…"}
+              {simulationStatus === "error" && `Backend offline — ${simulationError}`}
+              {simulationStatus === "infeasible" && "No feasible allocation · human review required"}
+              {simulation?.weather && `${simulation.weather.source.replaceAll("_", " ")} · ${simulation.weather.total_precipitation_mm} mm rain`}
+            </div>
             <div className="metric-row">
-              <Metric label="Supply" value={scenario.supply} suffix="%" />
-              <Metric label="Demand" value={scenario.demand} suffix="%" />
+              <Metric label="Supply" value={simulation ? compactLiters(simulation.forecast.available_water_liters) : scenario.supply} suffix={simulation ? "L" : "%"} />
+              <Metric label="Demand" value={simulation ? compactLiters(simulation.forecast.total_demand_liters) : scenario.demand} suffix={simulation ? "L" : "%"} />
               <div className="metric risk"><small>Risk</small><strong>{scenario.risk}</strong></div>
             </div>
             <div className="allocation-list">
-              {[
-                ["Hospital", scenario.allocations[0]],
-                ["School", scenario.allocations[1]],
-                ["Homes", scenario.allocations[2]],
-              ].map(([label, value]) => (
-                <div className="allocation" key={label}>
-                  <div><span>{label}</span><b>{value}%</b></div>
+              {resultDestinations.map((item) => {
+                const value = Math.round(item.coverage * 100);
+                return (
+                <div className="allocation" key={item.name}>
+                  <div><span>{item.name}</span><b>{value}%</b></div>
                   <div className="allocation-track"><i style={{ width: `${value}%` }} /></div>
                 </div>
-              ))}
+              );})}
             </div>
-            <div className="engine-stamp"><span>WPI</span><b>{scenarioKey === "drought" ? "0.92" : scenarioKey === "storm" ? "0.58" : "0.36"}</b></div>
+            {simulation?.explanation && <p className="engine-explanation">{simulation.explanation}</p>}
+            <form className="agent-form" onSubmit={handleAgentSubmit}>
+              <input value={agentQuestion} onChange={(event) => setAgentQuestion(event.target.value)} aria-label="Ask RainAI" />
+              <button disabled={agentStatus === "loading"}>{agentStatus === "loading" ? "Thinking" : "Ask RainAI"}</button>
+            </form>
+            {agentAnswer && <p className={`agent-answer ${agentStatus}`}>{agentAnswer}</p>}
+            <div className="engine-stamp"><span>WPI</span><b>{maximumWpi.toFixed(2)}</b></div>
           </div>
         </section>
 
@@ -273,9 +356,17 @@ export function App() {
               aria-label="Water contribution in liters"
             />
             <div className="scarcity-line"><span>{scenario.label} multiplier</span><b>× {scenario.multiplier}</b></div>
-            <button className={`verify-button ${verified ? "verified" : ""}`} onClick={() => setVerified(true)}>
-              {verified ? "Contribution verified" : "Verify contribution"}
+            <button
+              className={`verify-button ${verified ? "verified" : ""}`}
+              onClick={handleContribution}
+              disabled={["creating", "verifying", "rewarded"].includes(contributionStatus)}
+            >
+              {contributionStatus === "creating" && "Creating contribution"}
+              {contributionStatus === "verifying" && "Verifying sensor reading"}
+              {contributionStatus === "rewarded" && "Contribution verified"}
+              {["idle", "error"].includes(contributionStatus) && "Verify contribution"}
             </button>
+            {contributionError && <p className="contribution-error">{contributionError}</p>}
           </div>
 
           <div className={`points-total ${verified ? "is-visible" : ""}`} aria-live="polite">
@@ -339,4 +430,9 @@ function ArchitectureNode({ data }) {
       <Handle type="source" position={Position.Right} />
     </article>
   );
+}
+
+function compactLiters(value) {
+  if (value >= 1000) return `${(value / 1000).toFixed(1)}k`;
+  return Math.round(value).toString();
 }

@@ -68,6 +68,8 @@ nav button:hover::after, nav button:focus-visible::after { width: 100%; }
 .scenario-tabs button { flex: 1; border: 0; background: transparent; color: inherit; padding: 1rem .5rem; text-align: left; text-transform: uppercase; letter-spacing: .14em; font-size: .67rem; opacity: .45; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: opacity .25s, border-color .25s; }
 .scenario-tabs button[aria-selected="true"] { opacity: 1; border-color: var(--mint); }
 .decision-panel { position: relative; width: 55%; border: 1px solid rgba(243,240,232,.28); padding: 2.3rem; display: flex; flex-direction: column; justify-content: space-between; }
+.engine-status { min-height: 1rem; font-size: .55rem; text-transform: uppercase; letter-spacing: .14em; color: var(--mint); }
+.engine-status.error, .engine-status.infeasible { color: #e3aa78; }
 .metric-row { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid rgba(243,240,232,.18); padding-bottom: 2rem; gap: 1rem; }
 .metric { display: flex; flex-direction: column; gap: .55rem; }
 .metric small { font-size: .62rem; text-transform: uppercase; letter-spacing: .16em; opacity: .55; }
@@ -79,6 +81,13 @@ nav button:hover::after, nav button:focus-visible::after { width: 100%; }
 .allocation b { font-weight: 500; }
 .allocation-track { height: 4px; background: rgba(243,240,232,.12); overflow: hidden; }
 .allocation-track i { display: block; height: 100%; background: var(--mint); transition: width .7s cubic-bezier(.2,.7,.2,1); }
+.engine-explanation { max-width: 78%; margin: .6rem 0; font-size: .65rem; line-height: 1.45; opacity: .68; }
+.agent-form { display: grid; grid-template-columns: 1fr auto; border: 1px solid rgba(243,240,232,.25); }
+.agent-form input { min-width: 0; border: 0; background: transparent; color: var(--ivory); padding: .75rem; font-size: .65rem; outline: none; }
+.agent-form button { border: 0; border-left: 1px solid rgba(243,240,232,.25); background: transparent; color: var(--ivory); padding: 0 .8rem; font-size: .55rem; text-transform: uppercase; letter-spacing: .12em; cursor: pointer; }
+.agent-form button:disabled { opacity: .45; }
+.agent-answer { max-width: 80%; margin: .5rem 0 0; font-size: .62rem; line-height: 1.45; color: var(--mint); }
+.agent-answer.error { color: #e3aa78; }
 .engine-stamp { align-self: flex-end; width: 105px; height: 105px; border: 1px solid rgba(243,240,232,.35); border-radius: 50%; display: grid; place-content: center; text-align: center; }
 .engine-stamp span { font-size: .56rem; letter-spacing: .18em; opacity: .55; }
 .engine-stamp b { font-size: 1.7rem; font-weight: 400; }
@@ -120,6 +129,8 @@ nav button:hover::after, nav button:focus-visible::after { width: 100%; }
 .scarcity-line { padding-top: 1.4rem; border-top: 1px solid rgba(7,63,53,.16); }
 .verify-button { width: 100%; margin-top: 2rem; border: 1px solid var(--forest); background: var(--forest); color: var(--ivory); padding: 1.15rem; text-transform: uppercase; letter-spacing: .15em; font-size: .67rem; cursor: pointer; transition: background .25s, color .25s; }
 .verify-button.verified { background: transparent; color: var(--forest); }
+.verify-button:disabled { cursor: not-allowed; opacity: .72; }
+.contribution-error { margin: .75rem 0 0; color: #9b4b38; font-size: .68rem; line-height: 1.4; }
 .points-total { position: absolute; right: 4vw; bottom: 4vw; display: flex; align-items: baseline; opacity: .25; transform: translateY(20px); transition: opacity .5s, transform .5s; }
 .points-total.is-visible { opacity: 1; transform: none; }
 .points-total span { font-size: 2rem; }
@@ -169,6 +180,7 @@ nav button:hover::after, nav button:focus-visible::after { width: 100%; }
   .engine-copy, .decision-panel { width: 100%; }
   .engine-copy { gap: 2.5rem; }
   .decision-panel { flex: 1; padding: 1.25rem; gap: 2rem; }
+  .engine-explanation, .agent-answer { max-width: calc(100% - 88px); }
   .metric-row { grid-template-columns: 1fr 1fr; }
   .metric.risk { grid-column: 1 / -1; flex-direction: row; align-items: baseline; justify-content: space-between; }
   .engine-stamp { position: absolute; right: 1.25rem; bottom: 1.25rem; width: 76px; height: 76px; }
