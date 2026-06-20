@@ -2,11 +2,14 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
+from .agent import run_agent
 from .contributions import ContributionError, create_contribution, verify_contribution
 from .schemas import (
     ContributionCreateRequest,
     ContributionResponse,
     ContributionVerifyRequest,
+    AgentRequest,
+    AgentResponse,
     SimulationRequest,
     SimulationResponse,
 )
@@ -54,3 +57,8 @@ def verify(contribution_id: str, request: ContributionVerifyRequest) -> Contribu
             status_code=error.status_code,
             detail={"code": error.code, "message": error.message, "details": {}},
         ) from error
+
+
+@app.post("/api/agent/query", response_model=AgentResponse)
+async def query_agent(request: AgentRequest) -> AgentResponse:
+    return await run_agent(request)
