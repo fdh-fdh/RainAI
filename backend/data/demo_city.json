@@ -1,0 +1,43 @@
+{
+  "name": "Berlin Community Water Hub",
+  "latitude": 52.52,
+  "longitude": 13.41,
+  "water_system": {
+    "current_storage_liters": 30000,
+    "maximum_capacity_liters": 50000,
+    "collection_area_m2": 1000,
+    "collection_efficiency": 0.8,
+    "transfer_loss_rate": 0.05,
+    "emergency_reserve_liters": 2000,
+    "water_quality": "non_potable"
+  },
+  "destinations": [
+    {
+      "id": "hospital",
+      "name": "Hospital",
+      "baseline_demand_liters": 8000,
+      "safety_minimum_liters": 8000,
+      "infrastructure_importance": 1.0,
+      "social_vulnerability": 0.6,
+      "required_quality": "non_potable"
+    },
+    {
+      "id": "school",
+      "name": "School",
+      "baseline_demand_liters": 5000,
+      "safety_minimum_liters": 2500,
+      "infrastructure_importance": 0.75,
+      "social_vulnerability": 0.55,
+      "required_quality": "non_potable"
+    },
+    {
+      "id": "homes",
+      "name": "Residential Area",
+      "baseline_demand_liters": 12000,
+      "safety_minimum_liters": 3500,
+      "infrastructure_importance": 0.55,
+      "social_vulnerability": 0.85,
+      "required_quality": "non_potable"
+    }
+  ]
+}
