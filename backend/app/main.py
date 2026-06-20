@@ -1,8 +1,15 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
-from .schemas import SimulationRequest, SimulationResponse
+from .contributions import ContributionError, create_contribution, verify_contribution
+from .schemas import (
+    ContributionCreateRequest,
+    ContributionResponse,
+    ContributionVerifyRequest,
+    SimulationRequest,
+    SimulationResponse,
+)
 from .simulation import run_simulation
 
 
@@ -31,3 +38,19 @@ def health() -> dict[str, str]:
 @app.post("/api/simulate", response_model=SimulationResponse)
 async def simulate(request: SimulationRequest) -> SimulationResponse:
     return await run_simulation(request)
+
+
+@app.post("/api/contributions", response_model=ContributionResponse, status_code=201)
+def contribute(request: ContributionCreateRequest) -> ContributionResponse:
+    return create_contribution(request)
+
+
+@app.post("/api/contributions/{contribution_id}/verify", response_model=ContributionResponse)
+def verify(contribution_id: str, request: ContributionVerifyRequest) -> ContributionResponse:
+    try:
+        return verify_contribution(contribution_id, request)
+    except ContributionError as error:
+        raise HTTPException(
+            status_code=error.status_code,
+            detail={"code": error.code, "message": error.message, "details": {}},
+        ) from error

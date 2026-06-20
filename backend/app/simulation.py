@@ -4,6 +4,7 @@ from .data import load_demo_city
 from .explanation import generate_explanation
 from .forecasting import forecast_demands, forecast_supply
 from .optimizer import optimize_allocation
+from .repository import get_verified_contribution_total
 from .scenarios import get_scenario_config
 from .schemas import ForecastSummary, SimulationRequest, SimulationResponse, WeatherSummary
 from .weather_provider import get_weather_context
@@ -20,6 +21,10 @@ async def run_simulation(request: SimulationRequest) -> SimulationResponse:
         scenario,
     )
     supply = forecast_supply(city, weather["scenario"], scenario)
+    supply = min(
+        city.water_system.maximum_capacity_liters,
+        supply + get_verified_contribution_total(),
+    )
     demands = forecast_demands(city, weather["scenario"], scenario)
     total_demand = round(sum(item.demand_liters for item in demands), 2)
     scarcity = calculate_scarcity(supply, total_demand)
