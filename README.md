@@ -1,4 +1,4 @@
-# RainAI
+# RainAI: Hackathon 2026 UED, Essen Germany, Team "Strangers"
 
 <p align="center">
   <img src="assets/CoverPic2.png" alt="RainAI system overview" width="100%">
